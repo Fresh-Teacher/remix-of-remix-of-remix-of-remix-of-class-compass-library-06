@@ -1,6 +1,6 @@
 /** Reads the public movie list already on his website. The files are only read. How a title is shown can be
  * changed from the Studio; that is saved in the Studio's own database. */
-import { MAASOKULUTIMBE_ONLY, visibleMovieSources } from "@/lib/freshflix/catalog-visibility";
+import { visibleMovieSources } from "@/lib/freshflix/catalog-visibility";
 import { movieKey, seriesKey } from "./site-key";
 const RAW =
   "https://raw.githubusercontent.com/Fresh-Teacher/fresh-teacher.github.io/main/src/data/freshflix/";
@@ -26,19 +26,16 @@ export async function loadExisting(): Promise<{
   rows: Existing[];
   counts: { movies: number; nonTranslated: number; series: number; episodes: number };
 }> {
-  const get = async (f: string) => {
+  const get = async <T = any[]>(f: string): Promise<T> => {
     const r = await fetch(RAW + f);
     if (!r.ok) throw Error("The movie list could not be read right now. Please try again.");
     return r.json();
   };
-  // The website can hide its older list with one switch of its own; the Studio then shows the same titles as the website.
-  const none = Promise.resolve([] as any[]),
-    old = (f: string): Promise<any[]> => (MAASOKULUTIMBE_ONLY ? none : get(f));
   const [m0, n0, s, added] = await Promise.all([
-    old("luganda-movies.json"),
-    old("non-translated-movies.json"),
-    old("luganda-series.json"),
-    get("maasokulutimbe-movies.json") as Promise<{ translated: any[]; original: any[] }>,
+    get("luganda-movies.json"),
+    get("non-translated-movies.json"),
+    get("luganda-series.json"),
+    get<{ translated: any[]; original: any[] }>("maasokulutimbe-movies.json"),
   ]);
   const m = visibleMovieSources(m0, added.translated),
     n = visibleMovieSources(n0, added.original);

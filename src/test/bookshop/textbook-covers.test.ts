@@ -8,20 +8,19 @@ describe("portable textbook thumbnails", () => {
     expect(new Set(textbookCoverRows.flat().map(cover => cover.url)).size).toBe(42);
   });
 
-  it("owns the covers and atlas in this project rather than hotlinking the source", () => {
-    const assets = [...textbookCoverRows.flat(), textbookAtlas];
-    for (const asset of assets) {
-      expect(asset.project_id).toBe("638e04c9-4dc0-4810-824a-f0e63d52fe0e");
-      expect(asset.url.startsWith("/__l5e/assets-v1/")).toBe(true);
-      expect(asset.size).toBeGreaterThan(0);
+  it("uses public original artwork rather than a foreign project's asset proxy", () => {
+    for (const asset of textbookCoverRows.flat()) {
+      expect(new URL(asset.url).hostname).toBe("static.wixstatic.com");
+      expect(asset.url).not.toContain("/__l5e/");
     }
+    expect(textbookAtlas.url).toBe("https://www.winnersbookshop.com/books.webp");
+    expect(textbookAtlas.size).toBeGreaterThan(0);
   });
 
-  it("allows standalone exports to replace every asset address with a local copy", () => {
+  it("keeps public artwork addresses portable in standalone exports", () => {
     for (const asset of [...textbookCoverRows.flat(), textbookAtlas]) {
-      const local = `/local-media/${asset.asset_id}/${asset.original_filename}`;
-      expect(rewriteMedia(JSON.stringify({ url: asset.url }), new Map([[asset.url, local]])))
-        .toBe(JSON.stringify({ url: local }));
+      expect(rewriteMedia(JSON.stringify({ url: asset.url }), new Map()))
+        .toBe(JSON.stringify({ url: asset.url }));
     }
   });
 });

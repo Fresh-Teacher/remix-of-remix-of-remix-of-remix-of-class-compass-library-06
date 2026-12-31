@@ -286,3 +286,9 @@
 - [ ] Publish the movie relay and deploy the refreshed GitHub Pages export (requires publishing and production repository deployment).
 
 - [x] Explain looping-video data, battery and low-end-phone risks; recommend photos and hold video pending the owner’s choice.
+
+# FreshFlix and Bookshop repair
+- [ ] Remove the imported-only toggle and align category summaries, tests and static paths.
+- [ ] Match the live Bookshop doors, prompt, arrow and glass shelves; repair textbook and reader artwork.
+- [ ] Verify focused/full tests, browser entry/navigation, media materialization and isolated Pages export.
+- [ ] Update protected production publishing files and deploy (waits on production repository access).

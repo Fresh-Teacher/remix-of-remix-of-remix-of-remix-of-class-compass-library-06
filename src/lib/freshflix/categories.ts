@@ -1,6 +1,5 @@
 // A small pre-built summary keeps the full catalog JSON out of the browser bundle.
 import summary from "@/data/freshflix/catalog-summary.json";
-import { MAASOKULUTIMBE_ONLY } from "./catalog-visibility";
 
 export const GENRES: [string, number][] = [
   ["Action Movies", 28],
@@ -172,7 +171,7 @@ const ALL_CATEGORIES: CategoryDef[] = ([
     group: "genre" as const,
     source: { type: "tmdb-genre" as const, genreId },
   })),
-] satisfies CategoryDef[]).filter((category) => !MAASOKULUTIMBE_ONLY || !["trailer", "featured", "genre"].includes(category.group));
+] satisfies CategoryDef[]);
 
 /** Movies from the Studio's API connection. Reached from their own home shelf, so menus and the sitemap stay as they are. */
 export const STUDIO_CATEGORY: CategoryDef = {

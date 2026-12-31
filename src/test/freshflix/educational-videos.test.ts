@@ -67,7 +67,7 @@ describe('Fresh TV educational catalog', () => {
   });
   it('exports each educational collection and lesson for static hosting', () => {
     const paths = githubPagesPaths();
-    for (const group of educationGroups) expect(paths).toContain(`/freshflix/education/${group.slug}`);
-    for (const video of educationalVideos) expect(paths).toContain(`/freshflix/lesson/${video.id}`);
+    for (const group of educationGroups) expect(paths).toContain(`/tube/education/${group.slug}`);
+    for (const video of educationalVideos) expect(paths).toContain(`/tube/lesson/${video.id}`);
   });
 });

@@ -4,7 +4,7 @@ import archivedOriginal from "@/data/freshflix/non-translated-movies.json";
 import imported from "@/data/freshflix/maasokulutimbe-movies.json";
 import summary from "@/data/freshflix/catalog-summary.json";
 import counts from "@/data/entertainment-counts.json";
-import { isVisibleMovieCard, MAASOKULUTIMBE_ONLY, visibleMovieSources } from "@/lib/freshflix/catalog-visibility";
+import { isVisibleMovieCard, visibleMovieSources } from "@/lib/freshflix/catalog-visibility";
 import { buildCatalogSummary, findLocalMovie, findLugandaStreams, findNonTranslatedStreams, getNonTranslatedCatalog, getVjCatalog, listTranslatedMovies, localMovieId } from "@/lib/freshflix/luganda-movies";
 import { getAllCategories } from "@/lib/freshflix/categories";
 import { listLugandaSeries } from "@/lib/freshflix/luganda-series";
@@ -15,7 +15,6 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("Restored Mobifliks catalog", () => {
   it("exposes archived movies alongside the imported collection", () => {
-    expect(MAASOKULUTIMBE_ONLY).toBe(false);
     expect(listTranslatedMovies()).toHaveLength(archived.length + imported.translated.length);
     const addresses = new Set(listTranslatedMovies().map(movie => movie.href));
     for (const movie of [...archived, ...imported.translated]) expect(addresses.has(movie.href)).toBe(true);
@@ -72,8 +71,7 @@ describe("Restored Mobifliks catalog", () => {
     }
   });
 
-  it("retains an explicit outage option without enabling it by default", () => {
+  it("always combines provider catalogs", () => {
     expect(visibleMovieSources(["archive"], ["imported"])).toEqual(["archive", "imported"]);
-    expect(visibleMovieSources(["archive"], ["imported"], true)).toEqual(["imported"]);
   });
 });
